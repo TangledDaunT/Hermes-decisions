@@ -35,7 +35,7 @@ def main() -> int:
 
     if shutil.which("hermes"):
         print("Setting GEMINI_API_KEY via Hermes CLI...")
-        subprocess.run(["hermes", "config", "set", "GEMINI_API_KEY", api_key], check=False)
+        subprocess.run(["hermes", "config", "set", "GEMINI_API_KEY"], input=api_key.encode(), check=False)
         print("Installing plugin via Hermes CLI...")
         subprocess.run(["hermes", "plugins", "install", PLUGIN_NAME], check=False)
         print("Enabling plugin via Hermes CLI...")
@@ -43,7 +43,8 @@ def main() -> int:
     else:
         print("Note: 'hermes' CLI not found on PATH.")
         print("Once installed, run:")
-        print(f"  hermes config set GEMINI_API_KEY {api_key}")
+        print("  hermes config set GEMINI_API_KEY")
+        print("  (then enter your key when prompted, or pipe it via stdin)")
         print(f"  hermes plugins install {PLUGIN_NAME}")
         print(f"  hermes plugins enable {PLUGIN_NAME}")
 

@@ -8,8 +8,6 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-import certifi
-
 TEXT_MIME_PREFIXES = ("text/",)
 TEXT_MIME_EXACT = {
     "application/json",
@@ -37,9 +35,9 @@ def _get_api_key() -> str:
         val = (get_secret("GEMINI_API_KEY") or "").strip()
         if val:
             return val
-    except Exception:
+    except ImportError:
         pass
-    return os.getenv("GEMINI_API_KEY", "").strip()
+    return ""
 
 
 def _detect_mime(path: Path, explicit_mime: Optional[str] = None) -> str:
@@ -75,7 +73,7 @@ def _build_file_block(entry: Any, default_resolution: str) -> Dict[str, Any]:
     try:
         from agent.file_safety import raise_if_read_blocked
         raise_if_read_blocked(str(path))
-    except Exception:
+    except ImportError:
         pass
 
     raw_bytes = path.read_bytes()
